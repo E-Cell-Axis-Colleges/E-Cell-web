@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  # ---- PostgreSQL ----
+  postgres:
+    image: postgres:16-alpine
+    container_name: ecell_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ecell_user
+      POSTGRES_PASSWORD: ecell_pass
+      POSTGRES_DB: ecell_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ecell_user -d ecell_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ---- FastAPI Application ----
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ecell_api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://ecell_user:ecell_pass@postgres:5432/ecell_db
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - .:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+volumes:
+  postgres_data:
