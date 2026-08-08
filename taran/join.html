@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join E-Cell | E-Cell Axis Colleges</title>
+  
+  <!-- CSS Styling -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-dot-pattern">
+
+  <!-- TOP NAVIGATION BAR -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <span class="brand-logo">🚀</span>
+        <span class="brand-text">E-CELL <span>AXIS</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Gallery</a>
+        <a href="events.html" class="nav-link">Events</a>
+        <a href="join.html" class="nav-btn active">JOIN E-CELL →</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN JOIN CONTAINER -->
+  <div class="gallery-container" style="margin-top: 5rem; max-width: 1000px;">
+    
+    <!-- Hero Header Section -->
+    <header class="gallery-header" style="margin-bottom: 2rem;">
+      <h1 class="main-title">• JOIN E-CELL •</h1>
+      <p style="color: #64748B; margin-top: 0.5rem; font-size: 1.1rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+        Become a member of Axis Colleges' flagship Entrepreneurship Cell. Innovate, build startups & unleash your potential.
+      </p>
+    </header>
+
+    <!-- WHY JOIN US CARDS GRID -->
+    <div class="why-join-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">💡</div>
+        <h3>Startup Mentorship</h3>
+        <p>Direct guidance from top entrepreneurs, VC investors & incubation leaders.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">🏆</div>
+        <h3>Hackathons & Expo</h3>
+        <p>Compete in national pitch competitions, overnight coding hackathons & expos.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">⚡</div>
+        <h3>Hands-on Experience</h3>
+        <p>Work on real projects across tech, design, marketing, finance & event management.</p>
+      </div>
+    </div>
+
+    <!-- REGISTRATION FORM CARD -->
+    <div class="form-card">
+      <h2 style="font-family: 'Outfit', sans-serif; font-size: 1.8rem; color: #0F172A; margin-bottom: 0.5rem;">
+        Membership Application Form
+      </h2>
+      <p style="color: #64748B; font-size: 0.95rem; margin-bottom: 2rem;">
+        Fill out your details below to apply for student membership at E-Cell Axis Colleges.
+      </p>
+
+      <form id="joinForm" onsubmit="handleJoinSubmit(event)">
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" class="form-input" placeholder="e.g. Rahul Sharma" required />
+          </div>
+
+          <div class="form-group">
+            <label for="rollNo">Student Roll No. / ID *</label>
+            <input type="text" id="rollNo" class="form-input" placeholder="e.g. AXIS2026-CS104" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">College Email Address *</label>
+            <input type="email" id="email" class="form-input" placeholder="student@axiscolleges.in" required />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone / WhatsApp Number *</label>
+            <input type="tel" id="phone" class="form-input" placeholder="+91 98765 43210" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="branch">Course & Academic Year *</label>
+            <select id="branch" class="form-input" required>
+              <option value="">Select Course / Year</option>
+              <option value="btech-1">B.Tech - 1st Year</option>
+              <option value="btech-2">B.Tech - 2nd Year</option>
+              <option value="btech-3">B.Tech - 3rd Year</option>
+              <option value="btech-4">B.Tech - 4th Year</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="domain">Preferred E-Cell Domain *</label>
+            <select id="domain" class="form-input" required>
+              <option value="">Select Domain Interest</option>
+              <option value="tech">Developer & Tech Team</option>
+              <option value="design">Creative & Graphic Design</option>
+              <option value="events">Event Management & Logistics</option>
+              <option value="content">Content Writing & Editorial</option>
+              <option value="pr">Social Media & Public Relations</option>
+              <option value="finance">Finance & Sponsorship</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="statement">Why do you want to join E-Cell Axis Colleges? *</label>
+          <textarea id="statement" class="form-input" rows="4" placeholder="Share your motivation, startup interest, or skills you want to contribute..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">
+          🚀 Submit Application to E-Cell
+        </button>
+
+      </form>
+    </div>
+
+    <!-- SUCCESS CONFIRMATION MODAL -->
+    <div class="modal-overlay" id="successModal">
+      <div class="modal-card" style="text-align: center; padding: 2.5rem 1.5rem;">
+        <div style="font-size: 3.5rem; margin-bottom: 1rem;">🎉</div>
+        <h2 style="font-family: 'Outfit', sans-serif; color: #0F172A; font-size: 1.8rem; margin-bottom: 0.5rem;">
+          Application Submitted!
+        </h2>
+        <p style="color: #64748B; font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.6;">
+          Thank you for applying to join <strong>E-Cell Axis Colleges</strong>. Our team will review your application and send interview / onboarding details to your email!
+        </p>
+        <button onclick="closeSuccessModal()" class="btn-action" style="padding: 0.75rem 2rem; font-size: 1rem;">
+          Return to Home
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- JavaScript Code -->
+  <script src="join.js"></script>
+</body>
+</html>

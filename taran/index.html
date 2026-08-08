@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Cell Axis Colleges | Gallery & Events</title>
+  
+  <!-- CSS Styling -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-dot-pattern">
+
+  <!-- TOP NAVIGATION BAR -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#gallery" class="nav-brand">
+        <span class="brand-logo">🚀</span>
+        <span class="brand-text">E-CELL <span>AXIS</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#events" class="nav-link">Events</a>
+        <a href="join.html" class="nav-btn">JOIN E-CELL →</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN SCROLLING CONTAINER -->
+  <div class="gallery-container" style="margin-top: 5rem;">
+    
+    <!-- ==========================================
+         SECTION 1: PHOTO GALLERY (OUR MEMORIES)
+         ========================================== -->
+    <section id="gallery" class="page-section">
+      <header class="gallery-header">
+        <h1 class="main-title">• OUR MEMORIES •</h1>
+      </header>
+
+      <!-- Pure Spacious Image Grid -->
+      <div class="photo-grid" id="galleryGrid">
+        <!-- JavaScript inserts photo cards here -->
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==========================================
+         SECTION 2: EVENTS & PROGRAMS
+         ========================================== -->
+    <section id="events" class="page-section">
+      <header class="gallery-header">
+        <h1 class="main-title">• EVENTS & PROGRAMS •</h1>
+        <p style="color: #64748B; margin-top: 0.5rem; font-size: 1.05rem;">
+          Discover upcoming hackathons, startup summits, guest keynotes & hands-on workshops.
+        </p>
+      </header>
+
+      <!-- Event Category Filter Pills -->
+      <div class="filter-tabs">
+        <button class="filter-btn active" onclick="filterEvents('all', this)">All Events</button>
+        <button class="filter-btn" onclick="filterEvents('upcoming', this)">Upcoming 🚀</button>
+        <button class="filter-btn" onclick="filterEvents('hackathon', this)">Hackathons</button>
+        <button class="filter-btn" onclick="filterEvents('workshop', this)">Workshops</button>
+        <button class="filter-btn" onclick="filterEvents('past', this)">Past Highlights</button>
+      </div>
+
+      <!-- Events Grid -->
+      <div class="photo-grid" id="eventsGrid">
+        <!-- JavaScript inserts event cards here -->
+      </div>
+    </section>
+
+  </div>
+
+  <!-- EVENT REGISTRATION MODAL -->
+  <div class="modal-overlay" id="eventModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeEventModal()">&times;</button>
+      <div id="modalContent">
+        <!-- Event Details populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Code -->
+  <script src="app.js"></script>
+</body>
+</html>
